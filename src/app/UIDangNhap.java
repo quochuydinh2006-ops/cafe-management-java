@@ -61,7 +61,7 @@ public class UIDangNhap extends JFrame implements ActionListener{
 
 	public UIDangNhap() {
 
-	    ImageIcon anh = new ImageIcon("imgs/anhDangNhap.png");
+	    ImageIcon anh = new ImageIcon("imgs/anhDangNhap.jpg");
 	    Image anhSua = anh.getImage().getScaledInstance(width, height, Image.SCALE_SMOOTH);
 	    JLabel background = new JLabel(new ImageIcon(anhSua));
 	    
