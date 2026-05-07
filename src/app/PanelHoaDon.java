@@ -15,7 +15,7 @@ import dao.HoaDon_DAO;
 import dao.NhanVien_DAO;
 import entity.NhanVien;
 
-public class PanelInvoice implements ActionListener {
+public class PanelHoaDon implements ActionListener {
     private JPanel pnlCenter;
     private JTable tblHoaDon, tblChiTiet;
     private DefaultTableModel modelHoaDon, modelChiTiet;

@@ -37,6 +37,8 @@ public class KhachHang_BUS {
 			throw new Exception("Số điện thoại phải bắt đầu bằng 02, 03, 05 , 07, 08, 09 và phải đủ 10 chữ số");
 		if(!kh.getHoTen().matches("^[A-ZÀ-Ỹ][a-zà-ỹ]*(\\s[A-ZÀ-Ỹ][a-zà-ỹ]*)*"))
 			throw new Exception("Họ tên phải viết hoa chữ cái đầu");
+		if(!kh.getMaKhachHang().matches("^KH\\d{3,}$"))
+			throw new Exception("Mã khách hàng phải đúng định dạng: KH + số(ít nhất 3 chữ số)");
 		return khachHang_DAO.themKhachHang(kh);
 	}
 	public boolean chinhSuaKhachHang(KhachHang kh) throws Exception{
@@ -47,14 +49,13 @@ public class KhachHang_BUS {
 			throw new Exception("Số điện thoại phải bắt đầu bằng 03, 05 , 07, 08, 09 và phải đủ 10 chữ số");
 		if(!kh.getHoTen().matches("^[A-ZÀ-Ỹ][a-zà-ỹ]*(\\s[A-ZÀ-Ỹ][a-zà-ỹ]*)*"))
 			throw new Exception("Họ tên phải viết hoa chữ cái đầu");
+		if(!kh.getMaKhachHang().matches("^KH\\d{3,}$"))
+			throw new Exception("Mã khách hàng phải đúng định dạng: + số(ít nhất 3 chữ số)");	
 		return khachHang_DAO.chinhSuaKhachHang(kh);
 	}
 	public boolean xoaKhachHang(String makh) throws Exception{
 		if(khachHang_DAO.timKiemTheoMa(makh)==null)
 			throw new Exception("Mã khách hàng \""+makh+"\" không tồn tại");
-		if(khachHang_DAO.coHoaDon(makh)) {
-			throw new Exception("Khách hàng \""+makh+ "\"đang có hóa đơn, không thể xóa");
-		}
 		return khachHang_DAO.xoaKhachHang(makh);
 	}
 }

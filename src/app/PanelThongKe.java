@@ -38,7 +38,7 @@ public class PanelThongKe extends JFrame implements ActionListener{
 	private JLabel lblDoanhThu, lblSoLuongHoaDon,lblSanPhamBanChay,lblSoLuongDaBan;
 	private JComboBox<String> cboTQ,cboSPBC,cboKH;
 	
-	private JPanel TongQuan(int so) {
+	private JPanel tongQuan(int so) {
 		if(so ==1) {
 			lblDoanhThu = new JLabel(new HoaDon_BUS().getDoanhThu(LocalDate.now().getMonthValue(),LocalDate.now().getMonthValue(), LocalDate.now().getYear())+"");
 			lblDoanhThu.setFont(new Font("Tahoma", Font.BOLD, 24));
@@ -159,7 +159,7 @@ public class PanelThongKe extends JFrame implements ActionListener{
 		return TongQuan;
 	}
 	
-	private JPanel SanPhamBanChay(int so) {
+	private JPanel sanPhamBanChay(int so) {
 		ArrayList<SanPhamThongKe> listSanPhamBanChay = new ArrayList<SanPhamThongKe>();
 		if(so ==1) {
 			listSanPhamBanChay = new CTHoaDon_DAO().getdanhSachSanPham(LocalDate.now().getMonthValue(),LocalDate.now().getMonthValue(), LocalDate.now().getYear());
@@ -215,7 +215,7 @@ public class PanelThongKe extends JFrame implements ActionListener{
 		
 		return pnlSanPhamBanChay;
 	}
-	private JPanel KhachHang(int so) {
+	private JPanel khachHang(int so) {
 		ArrayList<KhachHangThongKe> listKhachHang = new ArrayList<entity.KhachHangThongKe>();
 		if(so ==1) {
 			listKhachHang = new dao.KhachHang_DAO().getThongKeKhachHang(LocalDate.now().getMonthValue(),LocalDate.now().getMonthValue(), LocalDate.now().getYear());
@@ -270,7 +270,7 @@ public class PanelThongKe extends JFrame implements ActionListener{
 		pnlKhachHang.add(Box.createVerticalStrut(20));
 		return pnlKhachHang;
 	}
-	public JPanel ThongKe() {
+	public JPanel thongKe() {
 //		JFrame frame = new JFrame("Thống kê");
 		
 		pnlThongKe = new JPanel();
@@ -290,7 +290,7 @@ public class PanelThongKe extends JFrame implements ActionListener{
 		pnlTQTop.add(new JLabel("Chọn khoảng thời gian:"));
 		pnlTQTop.add(cboTQ);
 		pnlTongQuan.add(pnlTQTop, BorderLayout.NORTH);
-		pnlTongQuan.add(TongQuan(1), BorderLayout.CENTER);
+		pnlTongQuan.add(tongQuan(1), BorderLayout.CENTER);
 		
 		pnlSanPhamBanChay.setLayout(new BorderLayout());
 		pnlSanPhamBanChay.setBackground(new Color(255, 248, 220));
@@ -302,7 +302,7 @@ public class PanelThongKe extends JFrame implements ActionListener{
 		pnlSPBCTop.add(new JLabel("Chọn khoảng thời gian:"));
 		pnlSPBCTop.add(cboSPBC);
 		pnlSanPhamBanChay.add(pnlSPBCTop, BorderLayout.NORTH);
-		pnlSanPhamBanChay.add(SanPhamBanChay(1), BorderLayout.CENTER);
+		pnlSanPhamBanChay.add(sanPhamBanChay(1), BorderLayout.CENTER);
 		
 		pnlKhachHang.setLayout(new BorderLayout());
 		pnlKhachHang.setBackground(new Color(255, 248, 220));
@@ -314,7 +314,7 @@ public class PanelThongKe extends JFrame implements ActionListener{
 		pnlKHTop.add(new JLabel("Chọn khoảng thời gian:"));
 		pnlKHTop.add(cboKH);
 		pnlKhachHang.add(pnlKHTop, BorderLayout.NORTH);
-		pnlKhachHang.add(KhachHang(1), BorderLayout.CENTER);
+		pnlKhachHang.add(khachHang(1), BorderLayout.CENTER);
 		
 		
 		
@@ -335,7 +335,7 @@ public class PanelThongKe extends JFrame implements ActionListener{
 		frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 		frame.setSize(800, 600);
 		PanelThongKe panelThongKe = new PanelThongKe();
-		frame.add(panelThongKe.ThongKe());
+		frame.add(panelThongKe.thongKe());
 		frame.setLocationRelativeTo(null);
 		frame.setVisible(true);
 		
@@ -361,7 +361,7 @@ public class PanelThongKe extends JFrame implements ActionListener{
 				cboTQ.setSelectedIndex(0);
 				pnlTQTop.add(cboTQ);
 				pnlTongQuan.add(pnlTQTop, BorderLayout.NORTH);
-				pnlTongQuan.add(TongQuan(1), BorderLayout.CENTER);
+				pnlTongQuan.add(tongQuan(1), BorderLayout.CENTER);
 				pnlTongQuan.revalidate();
 				pnlTongQuan.repaint();
 				break;
@@ -370,7 +370,7 @@ public class PanelThongKe extends JFrame implements ActionListener{
 				cboTQ.setSelectedIndex(1);
 				pnlTQTop.add(cboTQ);
 				pnlTongQuan.add(pnlTQTop, BorderLayout.NORTH);
-				pnlTongQuan.add(TongQuan(0), BorderLayout.CENTER);
+				pnlTongQuan.add(tongQuan(0), BorderLayout.CENTER);
 				pnlTongQuan.revalidate();
 				pnlTongQuan.repaint();
 				break;
@@ -379,7 +379,7 @@ public class PanelThongKe extends JFrame implements ActionListener{
 				cboTQ.setSelectedIndex(2);
 				pnlTQTop.add(cboTQ);
 				pnlTongQuan.add(pnlTQTop, BorderLayout.NORTH);
-				pnlTongQuan.add(TongQuan(3), BorderLayout.CENTER);
+				pnlTongQuan.add(tongQuan(3), BorderLayout.CENTER);
 				pnlTongQuan.revalidate();
 				pnlTongQuan.repaint();
 				break;
@@ -402,7 +402,7 @@ public class PanelThongKe extends JFrame implements ActionListener{
 				cboSPBC.setSelectedIndex(0);
 				pnlSPBCTop.add(cboSPBC);
 				pnlSanPhamBanChay.add(pnlSPBCTop, BorderLayout.NORTH);
-				pnlSanPhamBanChay.add(SanPhamBanChay(1), BorderLayout.CENTER);
+				pnlSanPhamBanChay.add(sanPhamBanChay(1), BorderLayout.CENTER);
 				pnlSanPhamBanChay.revalidate();
 				pnlSanPhamBanChay.repaint();
 				break;
@@ -411,7 +411,7 @@ public class PanelThongKe extends JFrame implements ActionListener{
 				cboSPBC.setSelectedIndex(1);
 				pnlSPBCTop.add(cboSPBC);
 				pnlSanPhamBanChay.add(pnlSPBCTop, BorderLayout.NORTH);
-				pnlSanPhamBanChay.add(SanPhamBanChay(0), BorderLayout.CENTER);
+				pnlSanPhamBanChay.add(sanPhamBanChay(0), BorderLayout.CENTER);
 				pnlSanPhamBanChay.revalidate();
 				pnlSanPhamBanChay.repaint();
 				break;
@@ -420,7 +420,7 @@ public class PanelThongKe extends JFrame implements ActionListener{
 				cboSPBC.setSelectedIndex(2);
 				pnlSPBCTop.add(cboSPBC);
 				pnlSanPhamBanChay.add(pnlSPBCTop, BorderLayout.NORTH);
-				pnlSanPhamBanChay.add(SanPhamBanChay(3), BorderLayout.CENTER);
+				pnlSanPhamBanChay.add(sanPhamBanChay(3), BorderLayout.CENTER);
 				pnlSanPhamBanChay.revalidate();
 				pnlSanPhamBanChay.repaint();
 				break;
@@ -443,7 +443,7 @@ public class PanelThongKe extends JFrame implements ActionListener{
 				cboKH.setSelectedIndex(0);
 				pnlKHTop.add(cboKH);
 				pnlKhachHang.add(pnlKHTop, BorderLayout.NORTH);
-				pnlKhachHang.add(KhachHang(1), BorderLayout.CENTER);
+				pnlKhachHang.add(khachHang(1), BorderLayout.CENTER);
 				pnlKhachHang.revalidate();
 				pnlKhachHang.repaint();
 				break;
@@ -452,7 +452,7 @@ public class PanelThongKe extends JFrame implements ActionListener{
 				cboKH.setSelectedIndex(1);
 				pnlKHTop.add(cboKH);
 				pnlKhachHang.add(pnlKHTop, BorderLayout.NORTH);
-				pnlKhachHang.add(KhachHang(0), BorderLayout.CENTER);
+				pnlKhachHang.add(khachHang(0), BorderLayout.CENTER);
 				pnlKhachHang.revalidate();
 				pnlKhachHang.repaint();
 				break;
@@ -461,7 +461,7 @@ public class PanelThongKe extends JFrame implements ActionListener{
 				cboKH.setSelectedIndex(2);
 				pnlKHTop.add(cboKH);
 				pnlKhachHang.add(pnlKHTop, BorderLayout.NORTH);
-				pnlKhachHang.add(KhachHang(3), BorderLayout.CENTER);
+				pnlKhachHang.add(khachHang(3), BorderLayout.CENTER);
 				pnlKhachHang.revalidate();
 				pnlKhachHang.repaint();
 				break;

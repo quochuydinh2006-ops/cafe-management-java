@@ -49,14 +49,13 @@ public class PanelSanPham extends JFrame implements ActionListener {
 	private JCheckBox chktrangthai;
 	private DefaultTableModel tableModel;
 	private JTable table;
-	private JButton btnthem;
-	private JButton btnsua;
-	private JButton btnxoa;
-	private JButton btnlammoi;
-	private JButton btntimkiem;
-	private JLabel lblpreviewAnh;
+	private JButton btnThem;
+	private JButton btnSua;
+	private JButton btnXoa;
+	private JButton btnLamMoi;
+	private JButton btnTimKiem;
+	private JLabel lblPreviewAnh;
 	private String anhDuongDan = "";
-	private JFrame owner;
 
 //	public PanelProduct(JFrame owner) {
 //		this.owner = owner;
@@ -93,11 +92,11 @@ public class PanelSanPham extends JFrame implements ActionListener {
 		b1.add(Box.createVerticalStrut(10));
 		ImageIcon iconPreview = new ImageIcon("");
 		Image imgPreview = iconPreview.getImage().getScaledInstance(60, 60, Image.SCALE_SMOOTH);
-		b1.add(lblpreviewAnh = new JLabel(new ImageIcon(imgPreview)));
+		b1.add(lblPreviewAnh = new JLabel(new ImageIcon(imgPreview)));
 		b1.add(Box.createHorizontalStrut(20));
-		lblpreviewAnh.setPreferredSize(new Dimension(60, 60));
-		lblpreviewAnh.setMaximumSize(new Dimension(60, 60));
-		lblpreviewAnh.setBorder(BorderFactory.createLineBorder(new Color(200, 160, 100)));
+		lblPreviewAnh.setPreferredSize(new Dimension(60, 60));
+		lblPreviewAnh.setMaximumSize(new Dimension(60, 60));
+		lblPreviewAnh.setBorder(BorderFactory.createLineBorder(new Color(200, 160, 100)));
 
 		b.add(b2 = Box.createHorizontalBox());
 		b.add(Box.createVerticalStrut(10));
@@ -112,15 +111,15 @@ public class PanelSanPham extends JFrame implements ActionListener {
 		b.add(b3 = Box.createHorizontalBox());
 		b.add(Box.createVerticalStrut(10));
 		b3.add(Box.createHorizontalGlue());
-		b3.add(btnthem    = taoNut("Thêm",    new Color(46, 139, 87)));
+		b3.add(btnThem    = taoNut("Thêm",    new Color(46, 139, 87)));
 		b3.add(Box.createHorizontalStrut(40));
-		b3.add(btnsua     = taoNut("Sửa",     new Color(30, 100, 200)));
+		b3.add(btnSua     = taoNut("Sửa",     new Color(30, 100, 200)));
 		b3.add(Box.createHorizontalStrut(40));
-		b3.add(btnxoa     = taoNut("Xóa",     new Color(200, 50, 50)));
+		b3.add(btnXoa     = taoNut("Xóa",     new Color(200, 50, 50)));
 		b3.add(Box.createHorizontalStrut(40));
-		b3.add(btnlammoi  = taoNut("Làm Mới", new Color(130, 100, 60)));
+		b3.add(btnLamMoi  = taoNut("Làm Mới", new Color(130, 100, 60)));
 		b3.add(Box.createHorizontalStrut(40));
-		b3.add(btntimkiem = taoNut("Tìm",     new Color(180, 120, 0)));
+		b3.add(btnTimKiem = taoNut("Tìm",     new Color(180, 120, 0)));
 		b3.add(Box.createHorizontalGlue());
 
 		b.add(b4 = Box.createHorizontalBox());
@@ -144,19 +143,19 @@ public class PanelSanPham extends JFrame implements ActionListener {
 		loadTable(sanPham_BUS.danhSachSanPham());
 		
 		if(nv.getRole().equals("Nhân viên")) {
-			btnthem.setEnabled(false);
-			btnsua.setEnabled(false);
-			btnxoa.setEnabled(false);
+			btnThem.setEnabled(false);
+			btnSua.setEnabled(false);
+			btnXoa.setEnabled(false);
 		}
 		else if(nv.getRole().equals("Quản lý")) {
-			btnthem.setEnabled(true);
-			btnsua.setEnabled(true);
-			btnxoa.setEnabled(true);
+			btnThem.setEnabled(true);
+			btnSua.setEnabled(true);
+			btnXoa.setEnabled(true);
 		}
 		else {
-			btnthem.setEnabled(false);
-			btnsua.setEnabled(false);
-			btnxoa.setEnabled(false);
+			btnThem.setEnabled(false);
+			btnSua.setEnabled(false);
+			btnXoa.setEnabled(false);
 		}
 
 		return pnlCenter;
@@ -168,49 +167,49 @@ public class PanelSanPham extends JFrame implements ActionListener {
 	public void actionPerformed(ActionEvent e) {
 		Object o = e.getSource();
 
-		if (o == btnthem) {
+		if (o == btnThem) {
 			SanPham sp = layDuLieu();
 			if (sp == null) return;
 			try {
 				if (sanPham_BUS.themSanPham(sp)) {
-					JOptionPane.showMessageDialog(owner, "Thêm thành công!");
+					JOptionPane.showMessageDialog(null, "Thêm thành công!");
 					xoaForm(); loadTable(sanPham_BUS.danhSachSanPham());
 				}
 			} catch (Exception e1) {
-				JOptionPane.showMessageDialog(owner, e1.getMessage(), "Lỗi", JOptionPane.ERROR_MESSAGE);
+				JOptionPane.showMessageDialog(null, e1.getMessage(), "Lỗi", JOptionPane.ERROR_MESSAGE);
 			}
 
-		} else if (o == btnsua) {
-			if (txtma.getText().isEmpty()) { JOptionPane.showMessageDialog(owner, "Chọn sản phẩm cần sửa!"); return; }
+		} else if (o == btnSua) {
+			if (txtma.getText().isEmpty()) { JOptionPane.showMessageDialog(null, "Chọn sản phẩm cần sửa!"); return; }
 			SanPham sp = layDuLieu();
 			if (sp == null) return;
 			try {
 				if (sanPham_BUS.chinhSuaSanPham(sp)) {
-					JOptionPane.showMessageDialog(owner, "Cập nhật thành công!");
+					JOptionPane.showMessageDialog(null, "Cập nhật thành công!");
 					xoaForm(); loadTable(sanPham_BUS.danhSachSanPham());
 				}
 			} catch (Exception e1) {
-				JOptionPane.showMessageDialog(owner, e1.getMessage(), "Lỗi", JOptionPane.ERROR_MESSAGE);
+				JOptionPane.showMessageDialog(null, e1.getMessage(), "Lỗi", JOptionPane.ERROR_MESSAGE);
 			}
 
-		} else if (o == btnxoa) {
-			if (txtma.getText().isEmpty()) { JOptionPane.showMessageDialog(owner, "Chọn sản phẩm cần xóa!"); return; }
-			int cf = JOptionPane.showConfirmDialog(owner, "Xác nhận xóa sản phẩm?", "Xác nhận", JOptionPane.YES_NO_OPTION);
+		} else if (o == btnXoa) {
+			if (txtma.getText().isEmpty()) { JOptionPane.showMessageDialog(null, "Chọn sản phẩm cần xóa!"); return; }
+			int cf = JOptionPane.showConfirmDialog(null, "Xác nhận xóa sản phẩm?", "Xác nhận", JOptionPane.YES_NO_OPTION);
 			if (cf == JOptionPane.YES_OPTION) {
 				try {
 					if (sanPham_BUS.xoaSanPham(txtma.getText().trim())) {
-						JOptionPane.showMessageDialog(owner, "Xóa thành công!");
+						JOptionPane.showMessageDialog(null, "Xóa thành công!");
 						xoaForm(); loadTable(sanPham_BUS.danhSachSanPham());
 					}
 				} catch (Exception e1) {
-					JOptionPane.showMessageDialog(owner, e1.getMessage(), "Lỗi", JOptionPane.ERROR_MESSAGE);
+					JOptionPane.showMessageDialog(null, e1.getMessage(), "Lỗi", JOptionPane.ERROR_MESSAGE);
 				}
 			}
 
-		} else if (o == btnlammoi) {
+		} else if (o == btnLamMoi) {
 			xoaForm(); loadTable(sanPham_BUS.danhSachSanPham());
 
-		} else if (o == btntimkiem) {
+		} else if (o == btnTimKiem) {
 			String masp  = txtma.getText().trim();
 			String tensp = txtten.getText().trim();
 			loadTable(sanPham_BUS.timKiemSanPham(masp, tensp));
@@ -218,11 +217,11 @@ public class PanelSanPham extends JFrame implements ActionListener {
 		} else if (o == btnanh) {
 			JFileChooser fc = new JFileChooser("imgs");
 			fc.setFileFilter(new FileNameExtensionFilter("Ảnh (*.jpg, &.png)", "jpg", "png"));
-			if (fc.showOpenDialog(owner) == JFileChooser.APPROVE_OPTION) {
+			if (fc.showOpenDialog(null) == JFileChooser.APPROVE_OPTION) {
 				anhDuongDan = "imgs/" + fc.getSelectedFile().getName();
 				ImageIcon icon = new ImageIcon(anhDuongDan);
 				Image img = icon.getImage().getScaledInstance(60, 60, Image.SCALE_SMOOTH);
-				lblpreviewAnh.setIcon(new ImageIcon(img));
+				lblPreviewAnh.setIcon(new ImageIcon(img));
 			}
 		}
 	}
@@ -269,7 +268,7 @@ public class PanelSanPham extends JFrame implements ActionListener {
 				anhDuongDan = sp.getAnh() != null ? sp.getAnh() : "";
 				ImageIcon icon = new ImageIcon(anhDuongDan);
 				Image img = icon.getImage().getScaledInstance(60, 60, Image.SCALE_SMOOTH);
-				lblpreviewAnh.setIcon(new ImageIcon(img));
+				lblPreviewAnh.setIcon(new ImageIcon(img));
 			}
 		});
 
@@ -342,7 +341,7 @@ public class PanelSanPham extends JFrame implements ActionListener {
 		anhDuongDan = "";
 		ImageIcon icon = new ImageIcon("");
 		Image img = icon.getImage().getScaledInstance(60, 60, Image.SCALE_SMOOTH);
-		lblpreviewAnh.setIcon(new ImageIcon(img));
+		lblPreviewAnh.setIcon(new ImageIcon(img));
 	}
 
 	private SanPham layDuLieu() {
@@ -350,14 +349,14 @@ public class PanelSanPham extends JFrame implements ActionListener {
 		String ten = txtten.getText().trim();
 		String gia = txtgia.getText().trim();
 		if (ma.isEmpty() || ten.isEmpty() || gia.isEmpty()) {
-			JOptionPane.showMessageDialog(owner, "Vui lòng nhập đầy đủ thông tin!"); return null;
+			JOptionPane.showMessageDialog(null, "Vui lòng nhập đầy đủ thông tin!"); return null;
 		}
 		try {
 			SanPham sp = new SanPham(ma, ten, Double.parseDouble(gia), chktrangthai.isSelected());
 			sp.setAnh(anhDuongDan);
 			return sp;
 		} catch (NumberFormatException ex) {
-			JOptionPane.showMessageDialog(owner, "Giá tiền phải là số hợp lệ!"); return null;
+			JOptionPane.showMessageDialog(null, "Giá tiền phải là số hợp lệ!"); return null;
 		}
 	}
 	public static void main(String[] args) {

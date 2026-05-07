@@ -6,7 +6,7 @@ import java.sql.SQLException;
 
 public class ConnectDB
 {
-    private static final String URL = "jdbc:sqlserver://localhost:1433;databaseName=QLCAFE";
+    private static final String URL = "jdbc:sqlserver://localhost:1438;databaseName=QLCAFE";
     private static final String USER = "sa";
     private static final String PASS = "123";
 

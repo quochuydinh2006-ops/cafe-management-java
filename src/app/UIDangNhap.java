@@ -25,7 +25,7 @@ import javax.swing.JTextField;
 import dao.NhanVien_DAO;
 import entity.NhanVien;
 
-public class LoginForm extends JFrame implements ActionListener{
+public class UIDangNhap extends JFrame implements ActionListener{
 	
 	/**
 	 * 
@@ -59,7 +59,7 @@ public class LoginForm extends JFrame implements ActionListener{
 		this.txtMatKhau = txtMatKhau;
 	}
 
-	public LoginForm() {
+	public UIDangNhap() {
 
 	    ImageIcon anh = new ImageIcon("imgs/anhDangNhap.png");
 	    Image anhSua = anh.getImage().getScaledInstance(width, height, Image.SCALE_SMOOTH);
@@ -176,7 +176,7 @@ public class LoginForm extends JFrame implements ActionListener{
 		
 	}
 	public static void main(String[] args) {
-		new LoginForm().setVisible(true);
+		new UIDangNhap().setVisible(true);
 	}
 
 }

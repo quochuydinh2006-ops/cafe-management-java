@@ -31,7 +31,6 @@ public class NhanVien {
 		this.gioiTinh = gioiTinh;
 	}
 	public NhanVien() {
-		// TODO Auto-generated constructor stub
 		this("", "", "", "", "", "", "", "", 0, null, "");
 	}
 	public NhanVien(String maNhanVien) {

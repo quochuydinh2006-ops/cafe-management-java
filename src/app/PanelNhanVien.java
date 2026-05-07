@@ -57,7 +57,7 @@ public class PanelNhanVien extends JFrame implements ActionListener {
 //	}
 	
 
-	public JPanel NhanVienPanel(NhanVien nv,JFrame a) {
+	public JPanel getNhanVienPanel(NhanVien nv,JFrame a) {
 		this.owner = a;
 		pnlCenter = new JPanel();
 		pnlCenter.setPreferredSize(new Dimension(800, 250));
@@ -282,7 +282,7 @@ public class PanelNhanVien extends JFrame implements ActionListener {
 		    if (cf == JOptionPane.YES_OPTION) {
 		        frame.dispose(); 
 
-		        LoginForm login = new LoginForm();
+		        UIDangNhap login = new UIDangNhap();
 		        login.setVisible(true); 
 		    }
 //			int cf = JOptionPane.showConfirmDialog(owner,
@@ -416,7 +416,11 @@ public class PanelNhanVien extends JFrame implements ActionListener {
 		if (ma.isEmpty() || ten.isEmpty()) {
 			JOptionPane.showMessageDialog(owner, "Vui lòng nhập mã và tên nhân viên!"); return null;
 		}
-		
+		if (!ten.matches("^([\\p{Lu}][\\p{Ll}]*)(\\s[\\p{Lu}][\\p{Ll}]*)*$")) {
+			JOptionPane.showMessageDialog(owner, 
+				"Tên nhân viên phải viết hoa chữ cái đầu mỗi từ!");
+			return null;
+		}
 		double luong = 0;
 		try {
 			luong = Double.parseDouble(txtTienLuong.getText().trim());
@@ -442,10 +446,11 @@ public class PanelNhanVien extends JFrame implements ActionListener {
 		    return null;
 		}
 		for(NhanVien nv : nhanVien_BUS.danhSachNhanVien()) {
-			if (nv.getUsername().equals(txtUsername.getText().trim()) ) {
-				JOptionPane.showMessageDialog(this, "Username đã tồn tại!");
-				return null;
-			}
+		    if (nv.getUsername().equals(txtUsername.getText().trim()) 
+		        && !nv.getMaNhanVien().equals(txtMaNV.getText().trim())) {
+		        JOptionPane.showMessageDialog(owner, "Username đã tồn tại!");
+		        return null;
+		    }
 		}
 		return new NhanVien(ma, ten, user, pass, role, sdt, diaChi, email, luong, ngaySinh, gioiTinh);
 	}

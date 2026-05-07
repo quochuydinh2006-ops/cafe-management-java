@@ -44,7 +44,7 @@ public class PanelKhachHang extends JFrame implements ActionListener {
 	private JButton btntimkiem;
 	KhachHang_BUS kh_BUS = new KhachHang_BUS();
 
-	public JPanel KhachHang() {
+	public JPanel getKhachHang() {
 		pnlCenter = new JPanel();
 		pnlCenter.setPreferredSize(new Dimension(800, 160));
 		pnlCenter.setLayout(new BorderLayout());
@@ -100,6 +100,7 @@ public class PanelKhachHang extends JFrame implements ActionListener {
 		b2.setMaximumSize(new Dimension(Integer.MAX_VALUE, 35));
 		b3.setMaximumSize(new Dimension(Integer.MAX_VALUE, 35));
 		Dimension fieldHeight = new Dimension(Integer.MAX_VALUE, 25);
+		table.setDefaultEditor(Object.class, null);
 		txtma.setMaximumSize(fieldHeight);
 		txtsdt.setMaximumSize(fieldHeight);
 		txtten.setMaximumSize(fieldHeight);
@@ -260,7 +261,7 @@ public class PanelKhachHang extends JFrame implements ActionListener {
 		frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 		frame.setSize(900, 600);
 		PanelKhachHang panel = new PanelKhachHang();
-		frame.add(panel.KhachHang());
+		frame.add(panel.getKhachHang());
 		frame.setLocationRelativeTo(null);
 		frame.setVisible(true);
 		
