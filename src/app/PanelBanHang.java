@@ -13,7 +13,7 @@ import entity.SanPham;
 import dao.BanCafe_DAO;
 import dao.KhachHang_DAO;
 
-public class PanelOrder implements ActionListener {
+public class PanelBanHang implements ActionListener {
     private JPanel pnlCenter;
     private JPanel pnlGridBan;
     
@@ -151,7 +151,7 @@ public class PanelOrder implements ActionListener {
 
         pnlCenter.add(pnlTableLayout, BorderLayout.WEST);
         pnlCenter.add(pnlRight, BorderLayout.CENTER);
-
+        
         addEvents();
         
         loadDataBan(); 

@@ -120,11 +120,11 @@ public class UIQuanLyBanHang extends JFrame implements ActionListener,MouseListe
 	    
 	    PanelTrangChu trangChu = new PanelTrangChu();
 	    
-	    pnlTrangChu = trangChu.TrangChu();
+	    pnlTrangChu = trangChu.getTrangChu();
 		pnlTrangChu.setMaximumSize(new Dimension(trangChu.getWidth(), 100));
 		
 		pnlVungChua = new JPanel(new BorderLayout()); // Khung chứa cố định
-		pnlVungChua.add(new PanelTrangChu().TrangChu(), BorderLayout.CENTER); // Mặc định hiện Trang Chủ
+		pnlVungChua.add(new PanelTrangChu().getTrangChu(), BorderLayout.CENTER); // Mặc định hiện Trang Chủ
 		add(pnlVungChua, BorderLayout.CENTER);
 	    
 	    ImageIcon iconBH = new ImageIcon("imgs/banHang.png");
@@ -295,7 +295,7 @@ public class UIQuanLyBanHang extends JFrame implements ActionListener,MouseListe
 		if(o== btnTrangChu) {
 			 
 			btnTrangChu.setOpaque(true);
-			updateVungChua(new PanelTrangChu().TrangChu());
+			updateVungChua(new PanelTrangChu().getTrangChu());
 //			pnlVungChua.removeAll();
 //			pnlVungChua = new PanelTrangChu().TrangChu();
 //			 add(pnlVungChua, BorderLayout.CENTER);
@@ -308,7 +308,7 @@ public class UIQuanLyBanHang extends JFrame implements ActionListener,MouseListe
 		else if(o== btnBanHang) {
 			btnBanHang.setOpaque(true);
 		    lblTieuDe.setText(btnBanHang.getText().toUpperCase());
-		    updateVungChua(new PanelOrder().getPanelOrder());
+		    updateVungChua(new PanelBanHang().getPanelOrder());
 		}
 		else if(o== btnSanPham) {
 			btnSanPham.setOpaque(true);
@@ -323,7 +323,7 @@ public class UIQuanLyBanHang extends JFrame implements ActionListener,MouseListe
 //			 add(pnlVungChua, BorderLayout.CENTER);
 //			 revalidate();
 //			 repaint();
-			 updateVungChua(new PanelKhachHang().KhachHang());
+			 updateVungChua(new PanelKhachHang().getKhachHang());
 			 
 //			new CustomerUI().setVisible(true);
 			
@@ -331,17 +331,17 @@ public class UIQuanLyBanHang extends JFrame implements ActionListener,MouseListe
 		}
 		else if(o== btnHoaDon) {
 			btnHoaDon.setOpaque(true);
-			updateVungChua(new PanelInvoice().getPanelInvoice());
+			updateVungChua(new PanelHoaDon().getPanelInvoice());
 			lblTieuDe.setText(btnHoaDon.getText().toUpperCase());
 		}
 		else if(o== btnNhanVien) {
 			btnNhanVien.setOpaque(true);
-			 updateVungChua(new PanelNhanVien().NhanVienPanel(nhanVien,this));
+			 updateVungChua(new PanelNhanVien().getNhanVienPanel(nhanVien,this));
 			lblTieuDe.setText(btnNhanVien.getText().toUpperCase());
 		}
 		else if(o== btnThongKe) {
 			btnThongKe.setOpaque(true);
-			 updateVungChua(new PanelThongKe().ThongKe());
+			 updateVungChua(new PanelThongKe().thongKe());
 			lblTieuDe.setText(btnThongKe.getText().toUpperCase());
 		}
 //		pnlWest.revalidate();

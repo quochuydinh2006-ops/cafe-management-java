@@ -9,7 +9,6 @@ CREATE TABLE SanPham
 	maSanPham NVARCHAR(100) PRIMARY KEY,
 	tenSanPham NVARCHAR(150) NOT NULL,
 	giaTien FLOAT NOT NULL CHECK (giaTien > 0),
-	anhSanPham nvarchar(50),
 	trangThai BIT DEFAULT 1,
 )
 

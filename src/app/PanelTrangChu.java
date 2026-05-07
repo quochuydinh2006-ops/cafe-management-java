@@ -49,7 +49,7 @@ public class PanelTrangChu extends JFrame {
 			tableModelHoaDon.addRow(rowData);
 		}
 	}
-	public JPanel TrangChu() {
+	public JPanel getTrangChu() {
 		JPanel pnlTrangChu = new JPanel();
 		JPanel pnla = new JPanel();
 		JPanel pnlb = new JPanel();
@@ -158,7 +158,7 @@ public class PanelTrangChu extends JFrame {
 		
 		pnld.add(lblDoanhThu);
 		pnld.add(lblDT);
-		
+		tblHoaDon.setDefaultEditor(Object.class, null);
 //		pnle.add(lblWind);
 		
 		pnla.add(pnlc,BorderLayout.WEST);
@@ -172,6 +172,7 @@ public class PanelTrangChu extends JFrame {
 		pnlTrangChu.add(pnla);
 		pnlTrangChu.add(pnlb);
 		pnlTrangChu.add(Box.createVerticalStrut(50));
+		
 		return pnlTrangChu;
 	}
 	public static void main(String[] args) {
@@ -180,7 +181,7 @@ public class PanelTrangChu extends JFrame {
 //		JPanel pnlMain = new JPanel();
 //		pnlMain.setLayout(new BoxLayout(pnlMain, BoxLayout.Y_AXIS));
 //		pnlMain.add(panel.TrangChu());
-		frame.add(panel.TrangChu());
+		frame.add(panel.getTrangChu());
 		frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 		frame.setSize(800, 600);
 //		frame.add(panel.TrangChu());
